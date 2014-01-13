@@ -1,7 +1,7 @@
 Variables which are possible:
 1. shop
-    * name                   - returns shop name
-    * domain                - returns shop default domain
+  * name                   - returns shop name
+  * domain                - returns shop default domain
   * meta_title             - returns shop meta title
   * meta_keywords   - returns shop meta keywords
   * meta_description - returns shop meta description
@@ -11,4 +11,14 @@ Variables which are possible:
   * language - returns Language object
   * currency  - returns Currency object
   *  account  - returns Account object
-* customer
+
+2. customer
+  * name        - returns customer full name
+  * first_name - returns customer first name
+  * last_name - returns customer last name
+  * email         - returns customer email
+  * accepts_newsletter?   - returns if newsletter ordered
+  * registred?                    - returns is either user registered
+  * last_billing_address     - returns an object of last ShippingAddress
+  * last_shipping_address - returns an object of last ShippingAddress
+  * addresses - returns collection of addresses
