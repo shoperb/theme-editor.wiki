@@ -12,3 +12,5 @@ Default variables each page has:
  * current_page - current page id
  * path - page path
  * params - parameters which were sent to server
+* template - action_name. Usually it is 'show'
+* template_name - rendered template name
