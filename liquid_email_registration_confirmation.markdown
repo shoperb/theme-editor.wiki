@@ -1,5 +1,5 @@
 Variables which are possible:
-* shop
+1. shop
   * name                   - returns shop name
   * domain                - returns shop default domain
   * meta_title             - returns shop meta title
