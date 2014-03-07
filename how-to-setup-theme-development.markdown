@@ -41,7 +41,7 @@ This will update the compiled file in RubyMine
 These instructions can be found in .irbrc in the Shoperb project folder
 
 add next lines into ~/.irbrc
-```ruby
+```
 def load_irbrc(path)
   return if (path == ENV["HOME"]) || (path == '/')
   load_irbrc(File.dirname path)
