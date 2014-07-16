@@ -5,13 +5,17 @@ Default variables on each page:
 * [Errors](liquid_page_errors) (collection)
 * [Meta](liquid_page_meta) (if persist)
 * [Categories](liquid_page_categories) (collection)
+* [collections](liquid_page_collections) (collection)
 * [cart](liquid_page_cart) (shopping cart)
 * [menus](liquid_page_menus) (collection)
 * [pages](liquid_page_pages) (collection)
 * [search](liquid_page_search) (search result)
 * [shop](liquid_page_shop) (shop configuration)
-* current_page - current page id
+* current_page - current page id. Integer
 * path - page path
-* params - parameters which were sent to server
+* params - parameters which were sent to server. Hash
+* get_params - clean parameters which you got through GET request. No additional information. Hash
 * template - action_name. Usually it is 'show'
 * template_name - rendered template name
+* [url](liquid_page_url) (object with the site possible urls)
+* [form_actions](liquid_page_form_actions) (object with the form possible urls to post data)
