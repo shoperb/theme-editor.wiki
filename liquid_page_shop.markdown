@@ -11,5 +11,5 @@ Shop object returns next data
   * current_locale - returns current locale
   * possible_languages - languages allowed by customer to choose from
   * [currency](liquid_page_currency) - currency object
-  * [account](liquid_page_saccount) - account data
+  * [account](liquid_page_account) - account data
   * to_s - debug entity
