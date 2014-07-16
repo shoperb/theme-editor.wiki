@@ -1,4 +1,4 @@
-= Page URLs
+# Page URLs
 We recommend to use this helpers as if application logic changes you shouldn't change all urls. It also saves localization from url
 
   * products - produces "/products"
