@@ -1,4 +1,4 @@
-== Language
+= Language
 
   * name - name of language
   * code - ISO code (i.e. en, et, ba)
