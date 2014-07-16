@@ -1,0 +1,1 @@
+Our in each template page next [variables](liquid-default-global-variables) are accessible.
