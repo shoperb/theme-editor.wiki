@@ -14,7 +14,7 @@ Default variables on each page:
 * current_page - current page id. Integer
 * path - page path
 * params - parameters which were sent to server. Hash
-* get_params - clean parameters which you got through GET request. No additional information. Hash
+* get_params - clean parameters which you got through GET request. No additional information. Data type: Hash
 * template - action_name. Usually it is 'show'
 * template_name - rendered template name
 * [url](liquid_page_url) (object with the site possible urls)
