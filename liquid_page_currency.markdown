@@ -1,4 +1,4 @@
-= Currency
+# Currency
   * name - i.e. Euro, Singapore Dollar
   * code - code of the currency (i.e. EUR, USD, RUB)
   * symbol - symbol of currency (i.e €, $)
