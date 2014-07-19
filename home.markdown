@@ -19,3 +19,6 @@ Additional variables:
 * [product](liquid_page_products) - product entity
 * [category](liquid_page_categories) - category entity product belongs_to
 * [meta](liquid_page_meta) - product meta information
+
+## cart.liquid (Cart show page)
+Can respond also on json json object.
