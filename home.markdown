@@ -1,1 +1,21 @@
+# all pages instruments
 Our in each template page next [variables](liquid-default-global-variables) are accessible.
+If page has ability to paginate (usually some "index" page then needed parameter is page)
+
+# Page by page instruments
+## index.liquid (Index page)
+No additional variables
+
+## products.liquid (Products index page)
+Shows only active products and there's possible pagination.
+
+Additional variables:
+* [products](liquid_page_products) - collecttion of products
+
+## product.liquid (Product show page)
+If product not active or not found then renders template not_found.liquid. Page also may have a parameter template. If it's filled then we will try to render this template instead of standard one (page.liquid). Admin panel will generate you a list of possible custom templates by searching for page.your_custom_name.liquid.
+
+Additional variables:
+* [product](liquid_page_products) - product entity
+* [category](liquid_page_categories) - category entity product belongs_to
+* [meta](liquid_page_meta) - product meta information
