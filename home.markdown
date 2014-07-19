@@ -1,4 +1,4 @@
-# all pages instruments
+# All pages instruments
 Our in each template page next [variables](liquid-default-global-variables) are accessible.
 If page has ability to paginate (usually some "index" page then needed parameter is page)
 
