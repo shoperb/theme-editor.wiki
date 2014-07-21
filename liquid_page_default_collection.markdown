@@ -1,4 +1,4 @@
-# Default Colelction
+# Default Collection
 Each collection can be paginated
 
 ## Search by item
