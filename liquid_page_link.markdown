@@ -5,7 +5,7 @@ Has the same methods as [Default Collection](liquid_page_default_collection).
 * id
 * name
 * handle
-* [menu](liquid_page_menus) - returns menu antity
+* [menu](liquid_page_menus) - returns menu entity
 * url -an URL where user will be guided
 * object - returns real object of the link if persists
 * object? - checks if link object exists
