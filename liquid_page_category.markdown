@@ -13,7 +13,7 @@ In addiotion to [Default Collection](liquid_page_default_collection) methos has 
 * root?
 * current?
 * open?
-* resccends_from (other)
+* descends_from (other)
 * [parents](liquid_page_category) - collection of categories
 * [children](liquid_page_category) - collection_of categories
 * children?
