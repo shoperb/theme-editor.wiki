@@ -2,9 +2,9 @@ Templates can be built using liquid templating language.
 !!NB!! Set templates list
 
 Default variables on each page:
-* [Errors](liquid_page_errors) (collection)
-* [Meta](liquid_page_meta) (if persist)
-* [Categories](liquid_page_category) (collection)
+* [errors](liquid_page_errors) (collection)
+* [meta](liquid_page_meta) (if persist)
+* [categories](liquid_page_category) (collection)
 * [collections](liquid_page_collections) (collection)
 * [cart](liquid_page_cart) (shopping cart)
 * [menus](liquid_page_menus) (collection)
