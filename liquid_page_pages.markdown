@@ -1,4 +1,7 @@
-# Page elements
+# Pages collection
+Has the same methods as [Default Collection](liquid_page_default_collection).
+
+# Page
 * id
 * name
 * handle - id for url
