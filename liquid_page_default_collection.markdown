@@ -4,8 +4,8 @@ TODO: add example
 
 ## Search by item
 To get specific record you can use:
-collection.handle_name
-collection['handle_name']
+* collection.handle_name
+* collection['handle_name']
 
 ## Methods
 * each - returns an iterator
