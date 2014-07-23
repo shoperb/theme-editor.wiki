@@ -17,7 +17,7 @@ If product not active or not found then renders template not_found.liquid. Page 
 
 Additional variables:
 * [product](liquid_page_products) - product entity
-* [category](liquid_page_categories) - category entity product belongs_to
+* [category](liquid_page_category) - category entity product belongs_to
 * [meta](liquid_page_meta) - product meta information
 
 ## cart.liquid (Cart show page)
