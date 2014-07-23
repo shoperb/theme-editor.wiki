@@ -1,4 +1,5 @@
 # All pages instruments
+We are using liquid templating language to render shop templte. Introduction can be found [here](https://github.com/Shopify/liquid/wiki/Liquid-for-Designers).
 Our in each template page next [variables](liquid-default-global-variables) are accessible.
 If page has ability to paginate (usually some "index" page then needed parameter is page)
 
