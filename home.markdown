@@ -23,3 +23,21 @@ Additional variables:
 ## cart.liquid (Cart show page)
 Can respond also on json json object.
 also actions GET checkout -> redirects client to checkout process, POST add, update
+
+## account.liquid
+
+## category.liquid
+
+## collection.liquid
+
+## login.liquid
+
+## not_found.liquid
+
+## order.liquid
+
+## orders.liquid
+
+## page.liquid
+
+## wishlist.liquid
