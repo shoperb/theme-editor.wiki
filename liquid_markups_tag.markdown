@@ -15,6 +15,7 @@ Can be also used with outputs
 
 
 ## Include
+Variables can be also set
 ```
 {% include "partial_name" %}, partial filename is _partial_name.liquid
 ```
@@ -57,3 +58,8 @@ Example:
   {{ paginate | default_pagination: 'prev:<span class="icon-left"></span>', 'next:<span class="icon-right"></span>' }}
 {% endpaginate %}
 ```
+
+## Contact forms
+{% form 'contact' %}
+your inputs to be filled
+{% form %}
