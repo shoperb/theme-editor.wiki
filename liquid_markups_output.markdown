@@ -9,6 +9,10 @@ Example
 {{categories['pluusid'].url}}
 ```
 
+## Layout content
+Should be set into file layout.liquid to render view like index.liquid, product.liquid and so on.
+{{ content_for_layout }}
+
 
 
 ## Translation
@@ -34,8 +38,16 @@ Example
 ```
 
 
+
+## Icon
+Is used for fetching favicon. By default it is  favicon.ico. If browser fetches this icon and it is not provided we will provide it for you.
+```
+{{ "favicon.ico"  | asset_url | icon_tag }}
+```
+
+
 ## Image
-Converts image tag to dynamic file path
+Generates <img> tag.
 ```
 {{"image.jpg" |image_tag }}
 ```
@@ -46,6 +58,61 @@ Example:
 ```
 
 
+## Stylesheets
+Generates stylesheet tag
+```
+{{ "style.css" | stylesheet_tag }}
+```
+
+Example:
+```
+{{ "style.css" | asset_url | stylesheet_tag }}
+```
+
+
+## Javascript
+Generates javascript tag
+```
+{{ "javascript.js" | javascript_tag }}
+```
+
+Example:
+```
+{{ "custom.modernizr.js" | asset_url | javascript_tag }}
+```
+
+## Money
+```
+{{ price | money}}
+```
+
+Example:
+```
+{{ item.total | money }}
+```
+
+
+## Escape
+{{ "dsdsd ds <ds><>" | escape }}
+
+## Others
+```
+{{33 |weight_with_unit}}
+{{"text" | strip_html}}
+{{"big text" | truncate: 2 }}
+```
 
 ## For pagination
+Is used to set custom buttons for previouts and next pages and is called inside pagination block.Just giving an example:
+``` 
+{{ paginate | default_pagination }}
+or
 {{ paginate | default_pagination: 'prev:<span class="icon-left"></span>', 'next:<span class="icon-right"></span>' }}
+```
+
+## Locale
+{{locale}} returns current locale
+
+
+## Links
+{{ category | link_to_category }} - to category link
