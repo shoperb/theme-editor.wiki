@@ -32,3 +32,28 @@ Example:
   {% include 'list_product' %}
 {% endfor %}
 ```
+
+
+## Pagination
+```
+{% paginate your_collection by results_on_page %}
+Here you have an variable {{ paginate.collection }} which is result for current page.
+You also may call [paginator object](liquid_page_paginator).
+{% endpaginate %}
+```
+
+
+Example:
+```
+{% paginate collection.products.order_by_name_asc by 9 %}
+  {% for product in paginate.collection %}
+    {% assign current = forloop.index0 | modulo: 3  %}
+    {% if current == 0 %}
+      Smth
+    {% endif %}
+    {% include 'list_product' %}
+    {% if current == 2 %} Second smth {% endif %}
+  {% endfor %}
+  {{ paginate | default_pagination: 'prev:<span class="icon-left"></span>', 'next:<span class="icon-right"></span>' }}
+{% endpaginate %}
+```
