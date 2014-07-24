@@ -38,9 +38,9 @@ Example:
 ```
 {% paginate your_collection by results_on_page %}
 Here you have an variable {{ paginate.collection }} which is result for current page.
-You also may call [paginator object](liquid_page_paginator).
 {% endpaginate %}
 ```
+Inside pagination you also have [paginator object](liquid_page_paginator).
 
 
 Example:
