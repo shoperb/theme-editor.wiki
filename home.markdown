@@ -2,7 +2,8 @@
 We are using liquid templating language to render shop templte. Introduction can be found [here](https://github.com/Shopify/liquid/wiki/Liquid-for-Designers).
 
 Our in each template page next [variables](liquid-default-global-variables) are accessible.
-If page has ability to paginate (usually some "index" page then needed parameter is page)
+If page has ability to paginate (usually some "index" page then needed parameter is page). The [list of output markups](liquid_markups_output) available [here](liquid_markups_output) and [tag markups here](liquid_markups_tag).
+
 
 # Page by page instruments
 ## index.liquid (Index page)
