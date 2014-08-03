@@ -12,12 +12,21 @@ Accessible objects are [order](liquid_page_order), [shop](liquid_page_shop), [cu
  * order.confirmation.text.liquid - if not found will take from default
  * order.confirmation.html.liquid - if not found, then won't send
 
+
 ## Order shipping
 Accessible objects are [order](liquid_page_order), [shop](liquid_page_shop), [customer](liquid_page_customer).
 
  * order.shipping.subject.liquid - if not found will take from default. Needed as user can use variables here too
  * order.shipping.text.liquid - if not found will take from default
  * order.shipping.html.liquid - if not found, then won't send
+
+
+## Customer confirmation
+Accessible objects are [shop](liquid_page_shop), [customer](liquid_page_customer).
+
+ * customer.confirmation.subject.liquid - if not found will take from default. Needed as user can use variables here too
+ * customer.confirmation.text.liquid - if not found will take from default
+ * customer.confirmation.html.liquid - if not found, then won't send
 
 
 
