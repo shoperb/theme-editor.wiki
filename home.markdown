@@ -4,6 +4,17 @@ We are using liquid templating language to render shop templte. Introduction can
 Our in each template page next [variables](liquid-default-global-variables) are accessible.
 If page has ability to paginate (usually some "index" page then needed parameter is page). The [list of output markups](liquid_markups_output) available [here](liquid_markups_output) and [tag markups here](liquid_markups_tag).
 
+# Mailers templates
+## Order confirmation
+
+Accessible objects are [order](page_liquid_order), [shop](page_liquid_shop), [customer](page_liquid_customer).
+
+ * order.confirmation.subject.liquid - if not found will take from default. Needed as user can use variables here too
+ * order.confirmation.text.liquid - if not found will take from default
+ * order.confirmation.html.liquid - if not found, then won't send
+
+
+
 
 # Page by page instruments
 ## index.liquid (Index page)
