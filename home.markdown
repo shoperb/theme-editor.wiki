@@ -6,12 +6,18 @@ If page has ability to paginate (usually some "index" page then needed parameter
 
 # Mailers templates
 ## Order confirmation
-
 Accessible objects are [order](liquid_page_order), [shop](liquid_page_shop), [customer](liquid_page_customer).
 
  * order.confirmation.subject.liquid - if not found will take from default. Needed as user can use variables here too
  * order.confirmation.text.liquid - if not found will take from default
  * order.confirmation.html.liquid - if not found, then won't send
+
+## Order shipping
+Accessible objects are [order](liquid_page_order), [shop](liquid_page_shop), [customer](liquid_page_customer).
+
+ * order.shipping.subject.liquid - if not found will take from default. Needed as user can use variables here too
+ * order.shipping.text.liquid - if not found will take from default
+ * order.shipping.html.liquid - if not found, then won't send
 
 
 
