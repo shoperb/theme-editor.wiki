@@ -62,6 +62,9 @@ also actions GET checkout -> redirects client to checkout process, POST add, upd
 ## login.liquid
 
 ## not_found.liquid
+Custom 404 page templates if something wasn't found.
+
+Has no additional variables.
 
 ## order.liquid
 
