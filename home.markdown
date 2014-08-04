@@ -68,5 +68,10 @@ also actions GET checkout -> redirects client to checkout process, POST add, upd
 ## orders.liquid
 
 ## page.liquid
+is used to show custom content. Will use root webpage /slug like /contact-as
+
+Additional params:
+* [page](liquid_page_pages)
+* [meta](liquid_page_meta)
 
 ## wishlist.liquid
