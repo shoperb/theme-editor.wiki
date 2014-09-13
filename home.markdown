@@ -78,3 +78,11 @@ Additional params:
 * [meta](liquid_page_meta)
 
 ## wishlist.liquid
+
+## blog_posts.liquid
+
+Shows only active posts and there's possible pagination.
+
+## blob_post.liquid (Blog post show template)
+
+If post not active or not found then renders template not_found.liquid. Post also may have a parameter template. If it's filled then we will try to render this template instead of standard one (blog_post.liquid). Admin panel will generate you a list of possible custom templates by searching for blog_post.your_custom_name.liquid.
