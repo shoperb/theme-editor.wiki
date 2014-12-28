@@ -79,6 +79,28 @@ Additional params:
 
 ## wishlist.liquid
 
+## password_request.liquid
+Template to request a password for customer. Example of content
+```
+<form action="{{ form_actions.password_request }}" method="POST">
+  {{form_actions.auth_input}}
+  <input type="text"     name="email"    placeholder="E-mail" />
+  <input type="submit"   value="request" />
+</form>
+```
+
+## password_change.liquid
+Template to update a password of customer. Example of content:
+```
+<form action="{{ form_actions.password_change }}" method="POST">
+  {{form_actions.auth_input}}
+  <input type="text"     name="token"                 value="{{params.token}}" />
+  <input type="password" name="password"              placeholder="Password" />
+  <input type="password" name="password_confirmation" placeholder="Password Confirmation" />
+  <input type="submit"   value="Save" />
+</form>
+```
+
 ## blog_posts.liquid
 
 Shows only active posts and there's possible pagination.
