@@ -4,11 +4,11 @@ We are using liquid templating language to render shop templte. Introduction can
 Our in each template page next [variables](liquid-default-global-variables) are accessible.
 If page has ability to paginate (usually some "index" page then needed parameter is page). The [list of output markups](liquid_markups_output) available [here](liquid_markups_output) and [tag markups here](liquid_markups_tag).
 
-# Mailers templates
+# Mailers templates (Currently editing templates through web) 
 ## Order confirmation
 Accessible objects are [order](liquid_page_order), [shop](liquid_page_shop), [customer](liquid_page_customer).
 
- * order.confirmation.subject.liquid - if not found will take from default. Needed as user can use variables here too
+ * subject should be set through admin
  * order.confirmation.text.liquid - if not found will take from default
  * order.confirmation.html.liquid - if not found, then won't send
 
@@ -16,7 +16,7 @@ Accessible objects are [order](liquid_page_order), [shop](liquid_page_shop), [cu
 ## Order shipping
 Accessible objects are [order](liquid_page_order), [shop](liquid_page_shop), [customer](liquid_page_customer).
 
- * order.shipping.subject.liquid - if not found will take from default. Needed as user can use variables here too
+ * subject should be set through admin
  * order.shipping.text.liquid - if not found will take from default
  * order.shipping.html.liquid - if not found, then won't send
 
@@ -24,7 +24,7 @@ Accessible objects are [order](liquid_page_order), [shop](liquid_page_shop), [cu
 ## Customer confirmation
 Accessible objects are [shop](liquid_page_shop), [customer](liquid_page_customer).
 
- * customer.confirmation.subject.liquid - if not found will take from default. Needed as user can use variables here too
+ * subject should be set through admin
  * customer.confirmation.text.liquid - if not found will take from default
  * customer.confirmation.html.liquid - if not found, then won't send
 
