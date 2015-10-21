@@ -6,3 +6,4 @@ We recommend to use this helpers as if application logic changes you shouldn't c
   * login  - produces /login - that customer could see his private data
   * logout - produces /logout
   * order - produces "/orders" - to see all your orders
+  * search - produces "/search" - search base url
