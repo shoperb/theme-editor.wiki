@@ -15,12 +15,19 @@ Accessible objects are [order](liquid_page_order), [shop](liquid_page_shop), [cu
 
 
 ## Order shipping
+### becoming deprecated
 Accessible objects are [order](liquid_page_order), [shop](liquid_page_shop), [customer](liquid_page_customer).
 
  * subject should be set through admin
  * order.shipping.text.liquid - if not found will take from default
  * order.shipping.html.liquid - if not found, then won't send
 
+## Parcel shipping
+Accessible objects are [parcel](liquid_page_shipping_parcel), [order](liquid_page_order), [shop](liquid_page_shop), [customer](liquid_page_customer).
+
+ * subject should be set through admin
+ * parcel.shipment.text.liquid - if not found will take from default
+ * parcel.shipment.html.liquid - if not found, then won't send
 
 ## Customer confirmation
 Accessible objects are [shop](liquid_page_shop), [customer](liquid_page_customer).
