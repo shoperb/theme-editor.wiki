@@ -48,7 +48,7 @@ No additional variables
 Shows only active products and there's possible pagination.
 
 Additional variables:
-* [products](liquid_page_products) - collecttion of products
+* [products](liquid_page_products) - collection of products
 
 ## product.liquid (Product show page)
 If product not active or not found then renders template not_found.liquid. Page also may have a parameter template. If it's filled then we will try to render this template instead of standard one (page.liquid). Admin panel will generate you a list of possible custom templates by searching for page.your_custom_name.liquid.
@@ -67,6 +67,12 @@ also actions GET checkout -> redirects client to checkout process, POST add, upd
 ## category.liquid
 
 ## collection.liquid
+Additional variables:
+* [collection](liquid_collection_products) - collection entity
+
+## collection.liquid
+Additional variables:
+* [collections](liquid_collection_products) - collection of your collections 
 
 ## login.liquid
 
