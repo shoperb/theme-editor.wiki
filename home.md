@@ -68,11 +68,11 @@ also actions GET checkout -> redirects client to checkout process, POST add, upd
 
 ## collection.liquid
 Additional variables:
-* [collection](liquid_collection_products) - collection entity
+* [collection](liquid_page_collections) - collection entity
 
 ## collection.liquid
 Additional variables:
-* [collections](liquid_collection_products) - collection of your collections 
+* [collections](liquid_page_collections) - collection of your collections 
 
 ## login.liquid
 
