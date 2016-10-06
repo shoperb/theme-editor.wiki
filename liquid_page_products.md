@@ -3,6 +3,8 @@ Has the same methods as [Default Collection](liquid_page_default_collection).
 In addition to default collection search methods it can be sorted by:
 * products.order_by_created_asc
 * products.order_by_created_desc
+* products.order_by_updated_asc
+* products.order_by_updated_desc
 * products.order_by_name_asc
 * products.order_by_name_desc
 * products.order_by_price_asc
