@@ -28,6 +28,7 @@ Or call smth like products['order_by_price_asc'].
 * [vendor](liquid_page_vendor)
 * [type](liquid_page_product_type)
 * [variants](liquid_page_variant) - collection of variants
+* [available_variants](liquid_page_variant) - collection of only available variants
 * [image](liquid_page_image) - primary product image
 * [images](liquid_page_image) - collection of product images
 * [attributes](liquid_page_product_attribute) - collection af appributes
