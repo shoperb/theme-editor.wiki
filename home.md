@@ -98,6 +98,12 @@ Template to request a password for customer. Example of content
 </form>
 ```
 
+## password_token_sent.liquid
+Template which we show when password request has been sent
+```
+Thank you! your password has been sent.
+```
+
 ## password_change.liquid
 Template to update a password of customer. Example of content:
 ```
