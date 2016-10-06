@@ -10,3 +10,8 @@ Has the same methods as [Default Collection](liquid_page_default_collection).
 * prev - previous blog post 
 * next - next blog post  
 * published_at - if not set then no constraints are used
+
+### Example
+```
+<a href="{{ url.logout }}">Logout</a>
+```
