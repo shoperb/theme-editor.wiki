@@ -5,6 +5,7 @@ Our in each template page next [variables](liquid-default-global-variables) are 
 If page has ability to paginate (usually some "index" page then needed parameter is page). The [list of output markups](liquid_markups_output) available [here](liquid_markups_output) and [tag markups here](liquid_markups_tag).
 
 # Mailers templates (Currently editing templates through web) 
+To be noted here. If your theme doesn't have these templates, then we load defaults.
 ## Order confirmation
 Accessible objects are [order](liquid_page_order), [shop](liquid_page_shop), [customer](liquid_page_customer).
 
@@ -27,6 +28,14 @@ Accessible objects are [shop](liquid_page_shop), [customer](liquid_page_customer
  * subject should be set through admin
  * customer.confirmation.text.liquid - if not found will take from default
  * customer.confirmation.html.liquid - if not found, then won't send
+
+
+## Customer password reset
+Accessible objects are [shop](liquid_page_shop), [customer](liquid_page_customer).
+
+ * subject should be set through admin
+ * customer.reset_password.text.liquid - if not found will take from default
+ * customer.reset_password.html.liquid - if not found, then won't send
 
 
 
