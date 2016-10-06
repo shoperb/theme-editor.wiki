@@ -4,7 +4,7 @@ We are using liquid templating language to render shop templte. Introduction can
 Our in each template page next [variables](liquid-default-global-variables) are accessible.
 If page has ability to paginate (usually some "index" page then needed parameter is page). The [list of output markups](liquid_markups_output) available [here](liquid_markups_output) and [tag markups here](liquid_markups_tag).
 
-# Mailers templates (Currently editing templates through web) 
+# Mailers templates
 To be noted here. If your theme doesn't have these templates, then we load defaults.
 ## Order confirmation
 Accessible objects are [order](liquid_page_order), [shop](liquid_page_shop), [customer](liquid_page_customer).
