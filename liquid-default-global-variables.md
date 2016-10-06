@@ -20,3 +20,4 @@ Default variables on each page:
 * template_name - rendered template name
 * [url](liquid_page_url) (object with the site possible urls)
 * [form_actions](liquid_page_form_actions) (object with the form possible urls to post data)
+* [settings](liquid_page_settings) (shop theme settings)
