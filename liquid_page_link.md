@@ -10,6 +10,6 @@ Has the same methods as [Default Collection](liquid_page_default_collection).
 * object - returns real object of the link if persists
 * object? - checks if link object exists
 * index_action? - returns true if link will be to collection, like products page
-* parent
+* parent - returns parent link if have any. If don't have, then nil
 * children
 * children?
