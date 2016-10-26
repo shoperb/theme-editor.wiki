@@ -2,6 +2,7 @@ Shop object returns next data
 
   * name - Shop name
   * domain - returns your shop remote hostname
+  * email - returns your shop email
   * meta_title - Shop meta meta title
   * meta_keywords - Shop key words
   * meta_description - shop meta description
