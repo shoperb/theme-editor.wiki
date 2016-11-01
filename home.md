@@ -142,3 +142,6 @@ If post not active or not found then renders template not_found.liquid. Post als
 
 Additional params:
 * [post](liquid_page_blog_post)
+
+
+# [Theme editor Wiki](theme-editor)
