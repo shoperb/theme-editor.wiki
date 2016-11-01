@@ -18,8 +18,8 @@ The structure of a theme folder looks as follows:
 - assets
 - config
   - schema_translations
-     - en.json
-     - ee.json
+     - en-US.json
+     - et-EE.json
   - settings_schema.json
   - spec.json
 - emails
@@ -130,7 +130,7 @@ Settings schema translations folder (which is located under /config) is a folder
 The content of a translations file should look like the following:
 
 ```
-{ "en": 
+{ "en-US": 
   {
     "presets": {
       "default_preset": "My first default preset"
