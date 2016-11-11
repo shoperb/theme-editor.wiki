@@ -1,7 +1,7 @@
 RTE can show order info but orders are not synced. To have order info for development purpose data/orders.yml
 
 __Example__:
-'''
+```
 - id: 14
   number: 12222
   name: Latest
@@ -20,7 +20,7 @@ __Example__:
   ship_address_id: 25
   payment_method_id: 18
   ship_method_id: 1
-'''
+```
 
 Relations:
 * bill_address_id -> addresses.yml ID
