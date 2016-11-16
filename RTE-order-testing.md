@@ -1,4 +1,4 @@
-RTE can show order info but orders are not synced. To have order info for development purpose data/orders.yml
+RTE can show order info but orders are not synced. To have order info for development purpose you must have file data/orders.yml
 
 __Example__:
 ```
