@@ -1,5 +1,6 @@
 # Address
 
+  * name - address name
   * first_name
   * last_name 
   * full_name - first and last name together
@@ -14,5 +15,7 @@
   * address2
   * city
   * state
-  * country
+  * country - name of the country
+  * country_id - id of the country
+  * url - url to create or update customer's addresses
   * to_s - for debug
