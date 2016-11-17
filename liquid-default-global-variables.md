@@ -10,6 +10,7 @@ Default variables on each page:
 * [menus](liquid_page_menus) (collection)
 * [pages](liquid_page_pages) (collection)
 * [blog_posts](liquid_page_blog_post) (collection)
+* [countries](liquid_page_country) (collection)
 * [search](liquid_page_search) (search result)
 * [shop](liquid_page_shop) (shop configuration)
 * current_page - current page id. Integer
