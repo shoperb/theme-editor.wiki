@@ -2,13 +2,13 @@
 
 __Liquid variables as theme settings:__ In order to support customisation of a theme, we introduce liquid variables in stylesheets. Thus, our stylesheets can have format scss or scss.liquid. Settings variables also can be used in liquid html templates. Now, every theme can be supplied with the set of settings, which can be modified by the end-user.
 
-__Settings schema:__  In order to add settings to the theme, a theme should be supploied with file 'settings_schema.json', which describes available settings, their type, possible values, limitations and others. More information about settings schema is described in the next chapter.
+__Settings schema:__  In order to add settings to the theme, a theme should be supplied with file _settings_schema.json_, which describes available settings, their type, possible values, limitations and others. More information about settings schema is described in the next chapter.
 
-__Presets:__ Along with the settings schema a designer should provide the set of default values for all defined settings. This set of default values creates the "default preset". Only one preset can be defined as 'default'. In addition, if theme creator wishes to create several possible customizations, which would be available for end-users, he can provide the set of other presets with other settings values. All presets, which are not default, can cover only a part of settings, not necessarily all of them. If a preset lacks some defined setting, then the theme will fallback to the default preset setting. More detailed description of preset can be found in a chapter below.
+__Presets:__ Along with the settings schema a designer should provide the set of default values for all defined settings. This set of default values creates the "default preset". Only one preset can be defined as 'default'. In addition, if theme creator wishes to create several possible customisations, which would be available for end-users, he can provide the set of other presets with other settings values. All presets, which are not default, can cover only a part of settings, not necessarily all of them. If a preset lacks some defined setting, then the theme will fallback to the default preset setting. More detailed description of preset can be found in a chapter below.
 
-__Spec:__ Another configuration file, which should be present inside the theme, is _spec.json_. This file provides general information about the theme. More information about this file can be found in a chapter below.
+__Spec:__ Another configuration file, which should be present inside the theme, is _spec.json_. This file provides general information about the theme (name, author). More information about this file can be found in a chapter below.
 
-__Schema translations folder__: Folder containing translations only for data, required in theme editor: presents names, settings names, categories names.
+__Schema translations folder__: Folder containing translations only for data, required in theme editor: presets names, settings names, categories names.
 
 __Preview image:__ The theme should also be supplied with a _preview.png_ image, located in assets/images folder, which is used theme selection page.
 
@@ -16,6 +16,10 @@ __Preview image:__ The theme should also be supplied with a _preview.png_ image,
 
 The structure of a theme folder looks as follows:
 - assets
+  - javascripts
+  - stylesheets
+  - fonts
+  - images
 - config
   - schema_translations
      - en-US.json
@@ -25,12 +29,13 @@ The structure of a theme folder looks as follows:
 - emails
 - layouts
 - presets
-- sources (created my pinapple-theme-editor)
 - templates
-- translations 
+- translations
+- sources (internal folder, which is created automatically by RTE)
 
-Sources folder contains all uncompiled files (which might be .sass, .coffee, .haml or other extensions, which need to be compiled). All other folders contain only compiled version of its source.
-If the file doesn't need any compilation (like .json, or .html.liquid), then the 'compiled version' is just a symlink to its source.
+### Intermal shoperb info:
+When the theme is pushed to shoperb, 'sources' folder contains all uncompiled files (which might be .sass, .coffee, .haml or other extensions, which need to be compiled). All other folders contain only compiled version of its source.
+If the file doesn't need any compilation (like .json, or .html.liquid), then the 'sources version' is just a symlink.
 
 ## Settings schema
 
@@ -42,7 +47,7 @@ The format of a file is JSON. File has the following scheme:
 {
   "categories": [
     {
-       "name_key": "Some category name key", # translation key for the display name
+       "name_key": "some_category_name_key", # translation key for the display name
        "settings": [
          {
            "name_key": "some_setting_name_key", # display name of a setting has this name_key as translation key. Required!
@@ -78,15 +83,12 @@ This should provide all the necessary data about settings theme-editor should kn
 
 ### Settings naming rules
 Setting name key must contain only alphanumeric characters, underscores, and dashes.
+NB: It is important that all name keys are unique!
 
-### Good practices for naming name_keys
+### Defining name_keys
 
-Settings categories name keys shouls be generic, such as: colors, typography and so on.
-
-For all other name keys, please, create beautiful name_keys (for settings names or presets), e.g:
-
-- themes.my_theme_name.settings.bg_color
-- themes.my_theme_name.presets.red_preset
+You are free to define any name keys as you wish. They serve as translation keys.
+Translations for all of them you can define in schema_translations files.
 
 ### Defining font-size setting
 Right now it is possible to define font-size setting via 'select' setting. Example:
@@ -125,7 +127,7 @@ Categories with aforementioned name keys have their icons (in future we are plan
 
 ## Settings schema translations
  
-Settings schema translations folder (which is located under /config) is a folder, which contains translations for data, required only inside theme editor: presents names, settings names, categories names. If some key is not defined in the translations file or these translations files are absent at all, then the default value would be placed. Files in this folder should be named accordingly with a language: en.json, ee.json, ru.json.
+Settings schema translations folder (which is located under /config) is a folder, which contains translations for data, required only inside theme editor: presents names, settings names, categories names. If some key is not defined in the translations file or these translations files are absent at all, then the default value would be placed. Files in this folder should be named accordingly with a language: en-US.json, et-EE.json, ru-RU.json.
 
 The content of a translations file should look like the following:
 
@@ -179,7 +181,7 @@ Preset file has the following schema:
 
 ## Spec
 
-Spec.json file should be located under /config directory of a theme. This file provides general informatino about the theme, such as: name, author, description and so on. It also gives the information about which exactly assets should be compiled. This information is necessary for the  assets compilation part in a theme editor.
+Spec.json file should be located under /config directory of a theme. This file provides general information about the theme, such as: name, author, description and so on. It also gives the information about which exactly assets should be compiled. This information is necessary for the  assets compilation part in a theme editor.
 The structure of spec.json is following:
 
 ```ruby
@@ -220,7 +222,7 @@ There is some set of liquid variables, which is passed to every theme. Currently
 
 ## Special snippets for a liquid theme layout
 
-Shoperb proves set of snippes, which should be used within the theme. These snippets are described in the table below:
+Shoperb provides set of snippets, which should be used within the theme. These snippets are described in the table below:
 
 | Snippet name | Description | Location of inlusion |
 | ------------ | ----------- | -------------------- |
@@ -228,7 +230,7 @@ Shoperb proves set of snippes, which should be used within the theme. These snip
 | __shoperb_footer__ | Auto-includes selected plugins (inside the body) | inside _body_ tag |
 | __shoperb_stylesheets__ | Includes stylesheets | inside _head_ tag |
 
-NB! __Stylesheets (with settings) MUST be included excusively using snippet _shoperb_stylesheets_.__
+NB! __Stylesheets (with settings!) MUST be included excusively using snippet _shoperb_stylesheets_.__
 (Small explanation why: because they are included in a different way for a regular view and preview mode. And this snippet handles it the way it should be handled. )
 
 Example:
@@ -264,6 +266,16 @@ darken($color, xx%)
 
 will also generate an exception on assets compilation.
 
+### Other limitations for customized stylesheets:
+
+Unfortunately, at this point it is not allowed to use native css directive @import url(/path/to/css) inside the stylesheet, which includes settings (here we mean only importing "css", not "scss"!). There are several reasons for that:
+
+1) Aforementioned including slows down loading of styles in general.
+2) Especially it is important for theme editor, where stylesheets loading (or reloading) should be instant.
+3) Considering that inside theme editor we include customized styles inside <styles> tag (inline), relative path to the imported css will become incorrect.
+
+
+
 # From user perspective
 
 Currently besides the selection of presets and settings properties user has buttons:
@@ -271,7 +283,6 @@ Currently besides the selection of presets and settings properties user has butt
 - __Save as__: saves current changes to a new preset 
 - __Revert to current__: assigns to currently selected preset settings, which are current (from which current assets were compiled). Doesn't save anything!
 - __Revert to default__ _(not implemented yet)_: factory reset
-
 
 # A bit from dev perspective
 
