@@ -203,6 +203,7 @@ The structure of spec.json is following:
   "author": "Author name",
   "version": "1.0.1",
   "year": "some year",
+  "price": 20, # in EUR
   "compile": {
     "stylesheets": [ "application.css", "some_anouther_styles.css", ...],
     "javascripts": [ "application.js", ...]
