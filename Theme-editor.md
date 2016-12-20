@@ -152,11 +152,23 @@ The content of a translations file should look like the following:
     "info": {
       "pixels_font_size": "Font size provided in pixels"
       # ... here we have all translations for all "info_name_key" keys if they are used anywhere
+    },
+    "spec": {
+      "summary": "A simple, clean, minimal theme, that keeps focuse on your products",
+      "description": "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.",
+      "features": [
+        {
+          "title": "Related Products",
+          "description": "Display product on the same collection on the product page, so customers can continue shopping"
+        }
+      ]
     }
   }
 }
 ```
 
+
+Please, note, that all translations for theme description, summary and features description, should be placed in these files as well. 
 
 ## Presets
 
@@ -189,8 +201,8 @@ The structure of spec.json is following:
   "handle": "some_handle", # the translation key for theme name as well
   "name": "some theme name",
   "author": "Author name",
+  "version": "1.0.1",
   "year": "some year",
-  "description": "some description",
   "compile": {
     "stylesheets": [ "application.css", "some_anouther_styles.css", ...],
     "javascripts": [ "application.js", ...]
@@ -202,6 +214,13 @@ The structure of spec.json is following:
 
 Each theme should be supplied with a preview image, which will be displayed on theme selection page.
 Preview image should be located in a folder /assets/images and have (case-insensitive) filename "preview" and have an extension png/jpg/jpeg.
+
+This preview image will be primary preview image, which will be displayed in admin, tab "Themes". 
+Also, it will be the first preview image displayed in theme store.
+
+Theme can be supplied with a bigger set of preview images. Under assets/images/preview it is possible to put unlimited number of images (preferably 3-6), so the end-user will have full vision of how his shop might look like. These preview images will be displayed in the theme store.
+
+It is possible also to define some preview images as preview images of a specific preset. Their filenames just simply should follow simple convention: its filename should be the same as preset filename (except extension of course). So, if theme creator supplies his theme with 3 presets, say, default.json, blue.json, orange.json, then he also can provide preview images for them with following names: default.(png|jpeg|jpg), blue.(png|jpeg|jpg), orange.(png|jpeg|jpg). These images are put under /assets/images/preview as well.
 
 ## Adding settings to stylesheets
 
