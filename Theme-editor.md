@@ -152,10 +152,20 @@ The content of a translations file should look like the following:
     "info": {
       "pixels_font_size": "Font size provided in pixels"
       # ... here we have all translations for all "info_name_key" keys if they are used anywhere
-    },
-    "spec": {
+    }
+  }
+}
+```
+
+## Spec translations
+
+These are translations for theme store page. They should be located under /config/spec_translations/* and have a filename according to its language code (en-US).
+
+```
+{
+  "en-US": {
       "summary": "A simple, clean, minimal theme, that keeps focuse on your products",
-      "description": "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.",
+      "description": "<p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p>",
       "features": [
         {
           "title": "Related Products",
@@ -163,10 +173,7 @@ The content of a translations file should look like the following:
         }
       ]
     }
-  }
 }
-```
-
 
 Please, note, that all translations for theme description, summary and features description, should be placed in these files as well. 
 
