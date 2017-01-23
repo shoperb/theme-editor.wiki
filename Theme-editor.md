@@ -209,9 +209,10 @@ The structure of spec.json is following:
   "handle": "some_handle", # the translation key for theme name as well
   "name": "some theme name",
   "author": "Author name",
+  "author_url": "google.com",
+  "documentation_url": "google.com",
   "version": "1.0.1",
   "year": "some year",
-  "price": 20, # in EUR
   "compile": {
     "stylesheets": [ "application.css", "some_anouther_styles.css", ...],
     "javascripts": [ "application.js", ...]
