@@ -175,6 +175,8 @@ These are translations for theme store page. They should be located under /confi
     }
 }
 
+```
+
 Please, note, that all translations for theme description, summary and features description, should be placed in these files as well. 
 
 ## Presets
