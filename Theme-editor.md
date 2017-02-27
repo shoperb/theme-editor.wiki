@@ -325,7 +325,7 @@ Unfortunately, at this point it is not allowed to use native css directive @impo
 
 # Merging all css and js assets into 1 file
 
-You may find it convenient to merge all css files into 1 file and merge all js files into 1 as well. This way, all necessary assets on the web page will be loaded faster, since they will be loaded in 1 request only.
+You may find it convenient to merge all css files into 1 file and merge all js files into 1 as well. This way, all necessary assets on the web page will be loaded faster, since they will be loaded in 1-2 request only.
 
 ## Merging files
 You can reach it very easily, using special directives:
@@ -341,8 +341,8 @@ You can reach it very easily, using special directives:
 
 where ```require``` includes the content of specified file into current one. ```require_tree``` includes content of all files in a specified directory to the current file.
 
-### COFFEE
-Exactly same function, but a bit different notation:
+### COFFEESCRIPT
+Exactly same functions, but a bit different notation:
 
 ```
 #= require jquery
@@ -352,7 +352,7 @@ Exactly same function, but a bit different notation:
 ```
 
 ### CSS
-Exactly same function, but a bit different notation:
+Exactly same functions, but a bit different notation:
 
 ```
 *= require nouislider
@@ -363,7 +363,7 @@ Exactly same function, but a bit different notation:
 
 ```
 
-where ```require_self``` simply includes content of current file. With this function you can define the order of included content. Please, use ```require_self``` always, when you have some content in you file. Otherwise, this content is not going to be included into the result compiled file. 
+where ```require_self``` simply includes content of current file. With this function you can define the order of included content.
 
 ### SCSS/SASS
 Same notation as for .css files. You can also use here "@import" directives, provided by Sass.
@@ -371,7 +371,7 @@ Same notation as for .css files. You can also use here "@import" directives, pro
 ## Including merged files to the html layout
 
 Let's assume that your main css file is called application.(css|scss|sass) and your main js file is called 'application.(js|coffee)'. Using directives, mentioned above, you successfully combined all your assets in those 2 files. 
-Now you need to take care that you mentioned these 2 result files in your spec as 'compilable':
+Now you need to take care that these 2 result files are mentioned in your spec as 'compilable':
 
 ```
 {
@@ -384,7 +384,7 @@ Now you need to take care that you mentioned these 2 result files in your spec a
 
 ```
 
-because starting from this point only these 2 files will be attached to your page and they will need to recompile and user changes some source files or theme settings.
+because starting from this point these 2 files only will be attached to your page and they will need to recompile when user changes some source files or theme settings.
 
 And finally, in 'layout.liquid' you can attach those files as:
 
