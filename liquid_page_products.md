@@ -28,7 +28,7 @@ Or call smth like products['order_by_price_asc'].
 * options - product_attributes
 * [category](liquid_page_category)
 * [vendor](liquid_page_vendor)
-* [type](liquid_page_product_type)
+* [type](liquid_page_product_type) - gives product type model
 * [variants](liquid_page_variant) - collection of variants
 * [available_variants](liquid_page_variant) - collection of only available variants
 * [image](liquid_page_image) - primary product image
