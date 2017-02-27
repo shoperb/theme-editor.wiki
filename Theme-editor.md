@@ -323,7 +323,79 @@ Unfortunately, at this point it is not allowed to use native css directive @impo
 2) Especially it is important for theme editor, where stylesheets loading (or reloading) should be instant.
 3) Considering that inside theme editor we include customized styles inside <styles> tag (inline), relative path to the imported css will become incorrect.
 
+# Merging all css and js assets into 1 file
 
+You may find it convenient to merge all css files into 1 file and merge all js files into 1 as well. This way, all necessary assets on the web page will be loaded faster, since they will be loaded in 1 request only.
+
+## Merging files
+You can reach it very easily, using special directives:
+
+### JS:
+
+```
+//= require jquery
+//= require path/to/other_file
+//= require_tree path/to/whole/directory
+//= require_tree .
+```
+
+where ```require``` includes the content of specified file into current one. ```require_tree``` includes content of all files in a specified directory to the current file.
+
+### COFFEE
+Exactly same function, but a bit different notation:
+
+```
+#= require jquery
+#= require path/to/other_file
+#= require_tree path/to/whole/directory
+#= require_tree .
+```
+
+### CSS
+Exactly same function, but a bit different notation:
+
+```
+*= require nouislider
+*= require jquery-ui
+*= require relative/path/to/any/other/css
+*= require jquery-ui/datepicker
+*= require_self
+
+```
+
+where ```require_self``` simply includes content of current file. With this function you can define the order of included content. Please, use ```require_self``` always, when you have some content in you file. Otherwise, this content is not going to be included into the result compiled file. 
+
+### SCSS/SASS
+Same notation as for .css files. You can also use here "@import" directives, provided by Sass.
+
+## Including merged files to the html layout
+
+Let's assume that your main css file is called application.(css|scss|sass) and your main js file is called 'application.(js|coffee)'. Using directives, mentioned above, you successfully combined all your assets in those 2 files. 
+Now you need to take care that you mentioned these 2 result files in your spec as 'compilable':
+
+```
+{
+  "handle": "some-handle",
+  "compile": {
+    "stylesheets": [ "application.css" ],
+    "javascripts": [ "application.js" ]
+  }
+}
+
+```
+
+because starting from this point only these 2 files will be attached to your page and they will need to recompile and user changes some source files or theme settings.
+
+And finally, in 'layout.liquid' you can attach those files as:
+
+```
+{{ "stylesheets/application.css" | asset_url | stylesheet_tag }}
+{{ "javascripts/application.js"  | asset_url | javascript_tag }}
+```
+
+## Some small notes:
+
+At this state it is important for .css file to get compiled fast. User experience in admin theme editor depends on that. So, if you include to your project some other massive css files (e.g. semantic.css), then please, better leave it as a separate file, do not include its content to application.css. Because 1 single 'semantic.css' file needs whole 10 secs to get recompiled (and most probably it will be unnecessary wasting of time, if you don't have theme settings in this file).
 
 # From user perspective
 
