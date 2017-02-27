@@ -10,7 +10,7 @@ __Spec:__ Another configuration file, which should be present inside the theme, 
 
 __Schema translations folder__: Folder containing translations only for data, required in theme editor: presets names, settings names, categories names.
 
-__Preview image:__ The theme should also be supplied with a _preview.png_ image, located in assets/images folder, which is used theme selection page.
+__Preview image:__ The theme must also be supplied with a _preview.png_ image, which is used theme selection page, and other additional preview images for different presets/screens (optionally). These images should be located in assets/images folder.
 
 ## Theme folder structure
 
@@ -230,7 +230,27 @@ Also, it will be the first preview image displayed in theme store.
 
 Theme can be supplied with a bigger set of preview images. Under assets/images/preview it is possible to put unlimited number of images (preferably 3-6), so the end-user will have full vision of how his shop might look like. These preview images will be displayed in the theme store.
 
-It is possible also to define some preview images as preview images of a specific preset. Their filenames just simply should follow simple convention: its filename should be the same as preset filename (except extension of course). So, if theme creator supplies his theme with 3 presets, say, default.json, blue.json, orange.json, then he also can provide preview images for them with following names: default.(png|jpeg|jpg), blue.(png|jpeg|jpg), orange.(png|jpeg|jpg). These images are put under /assets/images/preview as well.
+[
+        /^(?<name>\S+)_(?<mode>(#{modes}))_(?<order_number>\d+)\.(?<extension>\S+)$/,
+        /^(?<name>\S+)_(?<order_number>\d+)\.(?<extension>\S+)$/,
+        /^(?<name>\S+)\.(?<extension>\S+)$/
+      ]
+
+It is possible also to define some preview images as preview images of a specific preset. Their filenames just simply should follow simple convention: its filename should be the same as preset filename (except extension of course). So, if theme creator supplies his theme with 3 presets, say, default.json, default_1.json, blue.json, orange.json, then he also can provide preview images for them with following names: default.(png|jpeg|jpg), blue.(png|jpeg|jpg), orange.(png|jpeg|jpg). These images are put under /assets/images/preview as well.
+
+It is also possible to define preview images for different screen types: desktop, tablet and mobile. Just add the type after the filename in the following way:
+
+```
+<preset-name>_<screen|tablet|mobile>_<order_number>.png
+```
+
+Example:
+
+```
+blue_tablet_1.png
+blue_tablet_2.png
+red_mobile.png
+```
 
 ## Adding settings to stylesheets
 
