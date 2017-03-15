@@ -8,8 +8,12 @@ Has the same methods as [Default Collection](liquid_page_default_collection).
 * number
 * token - unique token of an order
 * email
-* total
-* subtotal
+* subtotal_wo_discount
+* total_wo_discount
+* neto_discount
+* bruto_discount
+* total # with discount
+* subtotal # with discount
 * total_shipping
 * total_taxes
 * requires_shipping?
