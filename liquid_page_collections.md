@@ -7,4 +7,4 @@ Has the same methods as [Default Collection](liquid_page_default_collection).
 * handle
 * url - link to collection
 * [products](liquid_page_products)
-* [image](liquid_page_images)
+* [image](liquid_page_image)
