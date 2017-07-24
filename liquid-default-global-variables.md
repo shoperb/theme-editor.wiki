@@ -9,7 +9,7 @@ Default variables on each page:
 * [cart](liquid_page_cart) (shopping cart)
 * [menus](liquid_page_menus) (collection)
 * [pages](liquid_page_pages) (collection)
-* [products](liquid_product_pages) (collection)
+* [products](liquid_page_products) (collection)
 * [blog_posts](liquid_page_blog_post) (collection)
 * [countries](liquid_page_country) (collection)
 * [search](liquid_page_search) (search result)
