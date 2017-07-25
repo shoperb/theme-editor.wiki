@@ -13,3 +13,4 @@ Has the same methods as [Default Collection](liquid_page_default_collection).
 * parent - returns parent link if have any. If don't have, then nil
 * children
 * children?
+* style (type of the link: ['HOME', 'SEARCH', 'Product', 'PRODUCTS', 'Category', 'Page', 'BlogPosts', 'BlogPost', 'Collection', 'Collections', 'CUSTOM', 'Blank'])
