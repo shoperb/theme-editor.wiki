@@ -19,8 +19,6 @@ Or call smth like products['order_by_price_asc'].
 * max_price - max price calculated by max price of the variant
 * min_price - min price calculated by min price of the variant
 * pice - is min price
-* min_discount_price - the smallest discounted price of the variant
-* max_discount_price
 * min_active_price - if discount is active, returns discounted price, otherwise usual price
 * max_active_price
 * available? - if product is available (checks stock and if we need to check it)
