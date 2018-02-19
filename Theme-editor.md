@@ -31,7 +31,6 @@ The structure of a theme folder looks as follows:
 - presets
 - templates
 - translations
-- sources (internal folder, which is created automatically by RTE)
 
 ### Intermal shoperb info:
 When the theme is pushed to shoperb, 'sources' folder contains all uncompiled files (which might be .sass, .coffee, .haml or other extensions, which need to be compiled). All other folders contain only compiled version of its source.
@@ -114,16 +113,6 @@ Right now it is possible to define font-size setting via 'select' setting. Examp
   ]
 }
 ```
-
-### Settings categories
-When the settings are displayed in the theme-editor view, they are grouped by the category. Every category has its own icon. Right now we provide different icons for some set of categories, namely:
-- colors
-- typography
-- header
-- footer
-- checkout
-
-Categories with aforementioned name keys have their icons (in future we are planning to have many more). If theme developer wants to have some other category (with a different name, consequently, purpose), then no icon will be displayed.
 
 ## Settings schema translations
  
@@ -222,6 +211,8 @@ The structure of spec.json is following:
 
 ## Theme Preview Image
 
+### PS: not necessary right now till theme goes to theme store. Maybe this part should be reviewed again.
+
 Each theme should be supplied with a preview image, which will be displayed on theme selection page.
 Preview image should be located in a folder /assets/images and have (case-insensitive) filename "preview" and have an extension png/jpg/jpeg.
 
@@ -299,6 +290,9 @@ Example:
 As it is seen from example, _shoperb_stylesheets_ accepts an array of stylesheets. Since one cannot initialize the array in liquid, the approach of using filter 'split' is the most often-used.
 
 ### Settings limitations
+
+Update: this limitation has been partially resolved. So you can skip reading the section below.
+
 Unfortunately, it is not possible to use settings in _all_ sass functions (e.g. lighten, darken, lightness, rgba etc). So expression like
 
 ```scss
@@ -397,19 +391,9 @@ And finally, in 'layout.liquid' you can attach those files as:
 
 At this state it is important for .css file to get compiled fast. User experience in admin theme editor depends on that. So, if you include to your project some other massive css files (e.g. semantic.css), then please, better leave it as a separate file, do not include its content to application.css. Because 1 single 'semantic.css' file needs whole 10 secs to get recompiled (and most probably it will be unnecessary wasting of time, if you don't have theme settings in this file).
 
-# From user perspective
-
-Currently besides the selection of presets and settings properties user has buttons:
-- __Save__: saves current changes to currently selected preset
-- __Save as__: saves current changes to a new preset 
-- __Revert to current__: assigns to currently selected preset settings, which are current (from which current assets were compiled). Doesn't save anything!
-- __Revert to default__ _(not implemented yet)_: factory reset
-
 # A bit from dev perspective
 
-First of all, since user can always change any kind of settings and never __publish__ them, in order to still have those settings, from which current assets are compiled, such settings are stored in Theme#settings:json field.
-Secondly, when person navigates from page to page in the preview, all currently selected settings should, of course, be used. An important thing to mention is that settings can be used in liquid 'html' templates as well, so server also should know those _selected settings_. Since the number of such settings is completely unlimited and might not fit into a request, temporary selected settings are also sent to the server (every time they are changed) and stored in a model ThemeEditorPreview. More description about ThemeEditorPreview can be found in a chapter below.
-In addition, since user has the possibility to store his theme settings, but never publish them, server stores compiled assets for those saved settings as well. These assets as used for theme preview mode and have type ThemePreviewAsset. So, when the theme is just imported, preview assets are similar to actual assets. Later on, when user changes settings and saves them, preview assets are recompiled. If user wants to publish his changes, then the preview assets become actual assets.
+Since user has the possibility to store his theme settings, but never publish them, server stores compiled assets for those saved settings as well. These assets as used for theme preview mode and have type ThemePreviewAsset. So, when the theme is just imported, preview assets are similar to actual assets. Later on, when user changes settings and saves them, preview assets are recompiled. If user wants to publish his changes, then the preview assets become actual assets.
 
 
 ## ThemeEditorPreview
