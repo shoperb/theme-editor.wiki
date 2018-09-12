@@ -46,12 +46,12 @@ The format of a file is JSON. File has the following scheme:
 {
   "categories": [
     {
-       "name_key": "some_category_name_key", # translation key for the display name
+       "handle": "some_category_handle", # translation key for the display name
        "settings": [
          {
-           "name_key": "some_setting_name_key", # display name of a setting has this name_key as translation key. Required!
+           "handle": "some_setting_handle", # display name of a setting has this handle as translation key. Required!
            "type": ["color", "select", "number", "text", "image", "range"], # Required!
-           "info_key": "name_key_of_some_info", # some additional information below the setting
+           "info_key": "handle_of_some_info", # some additional information below the setting
            "options": {
              "min": 20, # Optional, if type == "number"
              "max": 30, # Optional, if type == "number"
@@ -62,7 +62,7 @@ The format of a file is JSON. File has the following scheme:
            # or
            options: [
              {
-               "name_key": "option_name_key", # translation key for display name
+               "handle": "option_handle", # translation key for display name
                "value": "whatever-value"
              }
            ] # Optional, if type == "select"
@@ -84,7 +84,7 @@ This should provide all the necessary data about settings theme-editor should kn
 Setting name key must contain only alphanumeric characters, underscores, and dashes.
 NB: It is important that all name keys are unique!
 
-### Defining name_keys
+### Defining handles
 
 You are free to define any name keys as you wish. They serve as translation keys.
 Translations for all of them you can define in schema_translations files.
@@ -94,20 +94,20 @@ Right now it is possible to define font-size setting via 'select' setting. Examp
 
 ```ruby
 {
-  "name_key": "example",
+  "handle": "example",
   "type": "select",
-  "info_name_key": "font_size_in_px", # here we display to the user that font size goes in px
+  "info_handle": "font_size_in_px", # here we display to the user that font size goes in px
   "options": [
     {
-      "name_key": "font_size.16", #translation gives "16" for example
+      "handle": "font_size.16", #translation gives "16" for example
       "value": "16px"
     },
     {
-      "name_key": "font_size.18", #translation gives "18" for example
+      "handle": "font_size.18", #translation gives "18" for example
       "value": "18px"
     },
     {
-      "name_key": "font_size.20", #translation gives "20" for example
+      "handle": "font_size.20", #translation gives "20" for example
       "value": "20px"
     }
   ]
@@ -115,13 +115,13 @@ Right now it is possible to define font-size setting via 'select' setting. Examp
 ```
 
 ## Settings schema translations
- 
+
 Settings schema translations folder (which is located under /config) is a folder, which contains translations for data, required only inside theme editor: presents names, settings names, categories names. If some key is not defined in the translations file or these translations files are absent at all, then the default value would be placed. Files in this folder should be named accordingly with a language: en-US.json, et-EE.json, ru-RU.json.
 
 The content of a translations file should look like the following:
 
 ```
-{ "en-US": 
+{ "en-US":
   {
     "presets": {
       "default_preset": "My first default preset"
@@ -136,11 +136,11 @@ The content of a translations file should look like the following:
     "categories": {
       "general": "General category",
       "titles": "General titles",
-      # ... in this category we have all translations for all categories or subcategories names 
+      # ... in this category we have all translations for all categories or subcategories names
     },
     "info": {
       "pixels_font_size": "Font size provided in pixels"
-      # ... here we have all translations for all "info_name_key" keys if they are used anywhere
+      # ... here we have all translations for all "info_handle" keys if they are used anywhere
     }
   }
 }
@@ -179,11 +179,11 @@ Preset file has the following schema:
 
 ```ruby
 {
-  "name_key": "some_preset_name_key", # the translation key for preset display name
+  "handle": "some_preset_handle", # the translation key for preset display name
   "default": [true, false], # 1 preset should have value 'true' in here
   "settings": {
-    "first_setting_name_key": "some its value",
-    #...  other values  
+    "first_setting_handle": "some its value",
+    #...  other values
   }
 }
 ```
@@ -216,7 +216,7 @@ The structure of spec.json is following:
 Each theme should be supplied with a preview image, which will be displayed on theme selection page.
 Preview image should be located in a folder /assets/images and have (case-insensitive) filename "preview" and have an extension png/jpg/jpeg.
 
-This preview image will be primary preview image, which will be displayed in admin, tab "Themes". 
+This preview image will be primary preview image, which will be displayed in admin, tab "Themes".
 Also, it will be the first preview image displayed in theme store.
 
 Theme can be supplied with a bigger set of preview images. Under assets/images/preview it is possible to put unlimited number of images (preferably 3-6), so the end-user will have full vision of how his shop might look like. These preview images will be displayed in the theme store.
@@ -248,7 +248,7 @@ red_mobile.png
 All stylesheet settings are stored in the liquid object 'settings'. Thus, accessing the particular settings possible the following way:
 
 ```scss
-{{ settings.some_setting_name_key }}
+{{ settings.some_setting_handle }}
 ```
 
 ## Special variables in a liquid template
@@ -281,7 +281,7 @@ Example:
     {% include 'shoperb_stylesheets', stylesheets: 'application.css' | split: '|' %}
     {% include 'shoperb_header' %}
   </head>
-  
+
   <body>
      {% include 'shoperb_footer' %}
   </body>
@@ -296,14 +296,14 @@ Update: this limitation has been partially resolved. So you can skip reading the
 Unfortunately, it is not possible to use settings in _all_ sass functions (e.g. lighten, darken, lightness, rgba etc). So expression like
 
 ```scss
-darken({{ settings.setting_name_key}}, xx%)
+darken({{ settings.setting_handle}}, xx%)
 ```
 
 will generate an exception on assets compilation.
 This also applies to variables, which hold a value, taken from settings, and are used in aforementioned sass functions. The expression:
 
 ```scss
-$color: {{ settings.setting_name_key}};
+$color: {{ settings.setting_handle}};
 darken($color, xx%)
 ```
 
@@ -364,7 +364,7 @@ Same notation as for .css files. You can also use here "@import" directives, pro
 
 ## Including merged files to the html layout
 
-Let's assume that your main css file is called application.(css|scss|sass) and your main js file is called 'application.(js|coffee)'. Using directives, mentioned above, you successfully combined all your assets in those 2 files. 
+Let's assume that your main css file is called application.(css|scss|sass) and your main js file is called 'application.(js|coffee)'. Using directives, mentioned above, you successfully combined all your assets in those 2 files.
 Now you need to take care that these 2 result files are mentioned in your spec as 'compilable':
 
 ```
@@ -398,7 +398,7 @@ Since user has the possibility to store his theme settings, but never publish th
 
 ## ThemeEditorPreview
 
-Model, which stores reference to a theme and iframe UUID, where such settings take place. It has also a field #settings:json, which is a hash a currently selected settings. Every time when server knows that a request is coming from a preview (params[:theme_id] and params[:iframe_uuid] are set), it finds (or creates, depending on a request) such ThemeEditorPreview and uses its settings as the current ones. Of course, such data is temporary and should be removed after the iframe is closed, however IMHO i really don't want to rely on onbeforeunload/onunload events, since they won't fire in case of any force browser termination (and in any case, i don't believe in their reliability). SO, i'd better have some single generic approach, which would always work, such as: removing old records (lets say week (or two) old records on everyday basis). 
+Model, which stores reference to a theme and iframe UUID, where such settings take place. It has also a field #settings:json, which is a hash a currently selected settings. Every time when server knows that a request is coming from a preview (params[:theme_id] and params[:iframe_uuid] are set), it finds (or creates, depending on a request) such ThemeEditorPreview and uses its settings as the current ones. Of course, such data is temporary and should be removed after the iframe is closed, however IMHO i really don't want to rely on onbeforeunload/onunload events, since they won't fire in case of any force browser termination (and in any case, i don't believe in their reliability). SO, i'd better have some single generic approach, which would always work, such as: removing old records (lets say week (or two) old records on everyday basis).
 
 PS: If to consider such situation when a person had this editor opened for a week and after we removed the corresponding record in db, this person decides to continue editing, then it would make sense to send some notification to a client upon record deleting like: "Session has been expired." with button 'Reload the page'. However, this would require some websockets, which are a bit more then MVP right now. So exactly in such situation user's editing process will a bit break)
 
